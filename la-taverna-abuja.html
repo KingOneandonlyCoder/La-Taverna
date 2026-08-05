@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Taverna Abuja — Vintage Spanish Dining &amp; Rooftop Views</title>
+<meta name="description" content="La Taverna Abuja — Spanish &amp; Chilean cuisine on the 5th floor of the Statement Hotel, CBD. Rooftop views, wood-fired kitchen, tapas, paella and grilled mains. Open daily 12pm–11pm.">
+<meta property="og:title" content="La Taverna Abuja — Vintage Dining, Rooftop Views">
+<meta property="og:description" content="Spanish &amp; Chilean cuisine on the 5th floor of the Statement Hotel, Abuja CBD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1613;
+    --ink-soft:#4a3c34;
+    --wine:#6b1e23;
+    --wine-deep:#3e1114;
+    --gold:#c9a227;
+    --gold-light:#e7c765;
+    --parchment:#f4ebda;
+    --parchment-deep:#e8d7b4;
+    --clay:#a8532e;
+    --white:#fffbf4;
+    --font-display:'Fraunces', serif;
+    --font-body:'Work Sans', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--parchment);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{ display:block; max-width:100%; }
+  a{ color:inherit; }
+  button{ font-family:inherit; cursor:pointer; }
+  h1,h2,h3{ font-family:var(--font-display); font-weight:600; margin:0; }
+  p{ margin:0; }
+  ul{ margin:0; padding:0; }
+  .container{ max-width:1180px; margin:0 auto; padding:0 24px; }
+
+  :focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+
+  /* ---------- reusable bits ---------- */
+  .eyebrow{
+    font-family:var(--font-mono); font-size:.72rem; letter-spacing:.22em;
+    text-transform:uppercase; color:var(--gold-light);
+    display:inline-flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:""; width:26px; height:1px; background:var(--gold-light); }
+
+  .section-eyebrow{
+    font-family:var(--font-mono); font-size:.72rem; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--wine);
+    display:inline-flex; align-items:center; gap:10px; margin-bottom:14px;
+  }
+  .section-eyebrow::before{ content:""; width:24px; height:1px; background:var(--wine); }
+  .section-eyebrow--center{ justify-content:center; }
+  .section-eyebrow--center::before{ display:none; }
+  .section-eyebrow--light{ color:var(--gold-light); }
+  .section-eyebrow--light::before{ background:var(--gold-light); }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-family:var(--font-mono); font-size:.76rem; letter-spacing:.1em; text-transform:uppercase;
+    padding:14px 26px; border-radius:2px; text-decoration:none; border:1px solid transparent;
+    background:none; transition:background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .btn-gold{ background:var(--gold); color:var(--ink); border-color:var(--gold); }
+  .btn-gold:hover{ background:transparent; color:var(--gold-light); border-color:var(--gold-light); }
+  .btn-outline-light{ background:transparent; color:var(--parchment); border-color:rgba(244,235,218,.4); }
+  .btn-outline-light:hover{ border-color:var(--gold-light); color:var(--gold-light); }
+  .btn-outline-wine{ background:transparent; color:var(--wine); border-color:var(--wine); }
+  .btn-outline-wine:hover{ background:var(--wine); color:var(--white); }
+
+  .tile-band{
+    height:26px;
+    background-image:
+      linear-gradient(45deg, var(--gold) 25%, transparent 25%, transparent 75%, var(--gold) 75%),
+      linear-gradient(45deg, var(--gold) 25%, transparent 25%, transparent 75%, var(--gold) 75%);
+    background-position:0 0, 13px 13px;
+    background-size:26px 26px;
+    background-color:var(--wine);
+  }
+  .tile-band--sm{ height:14px; background-size:14px 14px; background-position:0 0,7px 7px; }
+
+  .crest{ display:block; }
+  .crest--nav{ width:36px; height:36px; color:var(--wine); flex-shrink:0; }
+  .crest--hero{ width:min(260px,58vw); height:min(260px,58vw); color:var(--gold-light); margin:0 auto; }
+  .crest--footer{ width:44px; height:44px; color:var(--gold-light); flex-shrink:0; }
+  .crest-arc-text{ font-family:var(--font-mono); font-size:13px; letter-spacing:4px; fill:currentColor; }
+  .crest-bottom-text{ font-family:var(--font-mono); font-size:11px; letter-spacing:3px; fill:currentColor; }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in-view{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion:reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+  }
+
+  /* ---------- nav ---------- */
+  .site-nav{
+    position:sticky; top:0; z-index:60;
+    background:rgba(244,235,218,.92); backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(28,22,19,.1);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 24px; max-width:1180px; margin:0 auto; gap:16px;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; background:none; border:none; padding:0; text-align:left; }
+  .brand-text{ display:flex; flex-direction:column; line-height:1.05; }
+  .brand-name{ font-family:var(--font-display); font-size:1.12rem; font-weight:600; letter-spacing:.02em; color:var(--ink); }
+  .brand-sub{ font-family:var(--font-mono); font-size:.6rem; letter-spacing:.18em; color:var(--wine); text-transform:uppercase; margin-top:2px; }
+
+  .nav-links{
+    display:flex; align-items:center; gap:2px; list-style:none;
+  }
+  .nav-link-btn{
+    background:none; border:none; padding:9px 14px; font-size:.92rem; color:var(--ink-soft);
+    border-bottom:2px solid transparent; white-space:nowrap;
+  }
+  .nav-link-btn:hover{ color:var(--wine); }
+  .nav-link-btn[aria-current="page"]{ color:var(--wine); border-bottom-color:var(--gold); font-weight:500; }
+
+  .nav-reserve{ margin-left:6px; }
+
+  .hamburger{
+    display:none; flex-direction:column; justify-content:center; gap:5px;
+    width:38px; height:38px; background:none; border:1px solid rgba(28,22,19,.25); border-radius:2px;
+  }
+  .hamburger span{ display:block; height:2px; width:18px; margin:0 auto; background:var(--ink); }
+
+  @media (max-width:820px){
+    .nav-links{
+      position:fixed; inset:64px 0 0 0; background:var(--parchment);
+      flex-direction:column; align-items:stretch; padding:14px 20px 30px;
+      display:none; gap:2px; overflow-y:auto; border-top:1px solid rgba(28,22,19,.1);
+    }
+    .nav-links.open{ display:flex; }
+    .nav-link-btn{ text-align:left; padding:14px 6px; font-size:1.05rem; border-bottom:1px solid rgba(28,22,19,.08); }
+    .nav-reserve{ margin:10px 6px 0; }
+    .hamburger{ display:flex; }
+  }
+
+  /* ---------- pages ---------- */
+  .page[hidden]{ display:none; }
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:radial-gradient(circle at 25% 15%, var(--wine) 0%, var(--wine-deep) 55%, var(--ink) 100%);
+    color:var(--parchment);
+    padding:76px 24px 0;
+  }
+  .hero-inner{
+    max-width:1180px; margin:0 auto; padding-bottom:64px;
+    display:grid; grid-template-columns:1fr; gap:40px; align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.3rem,6vw,4rem); line-height:1.05; margin:.55em 0 .4em; color:var(--parchment);
+  }
+  .hero h1 em{ font-style:italic; font-weight:500; color:var(--gold-light); }
+  .hero .lede{ font-size:1.05rem; max-width:48ch; color:rgba(244,235,218,.85); margin-bottom:1.9em; }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+
+  @media (min-width:960px){
+    .hero-inner{ grid-template-columns:1.15fr .85fr; }
+  }
+
+  /* ---------- story ---------- */
+  .story{ padding:84px 24px; background:var(--parchment); }
+  .story-inner{ max-width:1180px; margin:0 auto; display:grid; gap:44px; grid-template-columns:1fr; align-items:center; }
+  .story h2{ font-size:clamp(1.8rem,3.4vw,2.5rem); color:var(--ink); margin-bottom:.55em; line-height:1.18; }
+  .story p{ color:var(--ink-soft); margin-bottom:1em; max-width:58ch; }
+  .story-panel{
+    background:var(--wine); border-radius:2px; padding:42px 34px;
+    display:flex; flex-direction:column; align-items:center; text-align:center; gap:18px; color:var(--parchment);
+  }
+  .story-panel .crest{ width:56px; height:56px; color:var(--gold-light); }
+  .story-panel p{
+    font-family:var(--font-display); font-style:italic; font-size:1.3rem; line-height:1.4;
+    color:var(--parchment); max-width:26ch;
+  }
+  @media (min-width:900px){ .story-inner{ grid-template-columns:1.1fr .9fr; } }
+
+  /* ---------- weekly rituals ---------- */
+  .week{ padding:0 24px 88px; background:var(--parchment); }
+  .week-inner{ max-width:1180px; margin:0 auto; }
+  .week-intro{ max-width:60ch; color:var(--ink-soft); margin-top:12px; }
+  .week-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(112px,1fr)); gap:10px; margin-top:30px;
+  }
+  .day{
+    background:var(--white); border:1px solid rgba(28,22,19,.1); border-radius:2px;
+    padding:16px 10px; text-align:center;
+  }
+  .day.is-special{ background:var(--wine); border-color:var(--wine); color:var(--parchment); }
+  .day .dname{ font-family:var(--font-mono); font-size:.64rem; letter-spacing:.14em; text-transform:uppercase; opacity:.65; }
+  .day .dlabel{ font-family:var(--font-display); font-size:.98rem; margin-top:8px; line-height:1.2; }
+
+  /* ---------- features ---------- */
+  .features{ padding:84px 24px; background:var(--ink); color:var(--parchment); }
+  .features-inner{ max-width:1180px; margin:0 auto; }
+  .features h2{ color:var(--parchment); font-size:clamp(1.8rem,3.4vw,2.5rem); }
+  .feature-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:32px; margin-top:40px; }
+  .feature-card .ficon{ width:42px; height:42px; color:var(--gold-light); margin-bottom:18px; }
+  .feature-card h3{ font-size:1.14rem; color:var(--parchment); margin-bottom:8px; }
+  .feature-card p{ color:rgba(244,235,218,.7); font-size:.92rem; }
+
+  /* ---------- testimonials ---------- */
+  .press{ padding:84px 24px; background:var(--parchment-deep); }
+  .press-inner{ max-width:1180px; margin:0 auto; }
+  .press h2{ font-size:clamp(1.8rem,3.4vw,2.5rem); }
+  .press-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; margin-top:38px; }
+  .press-card{ background:var(--white); padding:30px 28px; border-left:3px solid var(--gold); }
+  .press-card p{ font-family:var(--font-display); font-style:italic; font-size:1.06rem; color:var(--ink); line-height:1.45; margin-bottom:16px; }
+  .press-card cite{ font-family:var(--font-mono); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--wine); font-style:normal; }
+
+  /* ---------- cta band ---------- */
+  .cta-band{ padding:76px 24px; background:var(--wine); color:var(--parchment); text-align:center; }
+  .cta-band h2{ color:var(--parchment); font-size:clamp(1.8rem,3.6vw,2.5rem); margin-bottom:.4em; }
+  .cta-band p{ opacity:.85; margin-bottom:30px; }
+  .cta-band .hero-ctas{ justify-content:center; }
+
+  /* ---------- generic page header ---------- */
+  .page-header{ padding:70px 24px 20px; text-align:center; background:var(--parchment); }
+  .page-header h1{ font-size:clamp(2rem,4.6vw,3rem); color:var(--ink); margin-top:.5em; }
+  .page-header .lede{ max-width:60ch; margin:16px auto 0; color:var(--ink-soft); }
+
+  /* ---------- menu page ---------- */
+  .menu-jump{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin:32px auto 0; max-width:900px; padding:0 24px; }
+  .menu-jump a{
+    font-family:var(--font-mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase;
+    padding:9px 16px; border:1px solid var(--wine); color:var(--wine); text-decoration:none; border-radius:999px;
+  }
+  .menu-jump a:hover{ background:var(--wine); color:var(--white); }
+
+  .menu-section{ padding:64px 24px 0; max-width:820px; margin:0 auto; scroll-margin-top:90px; }
+  .menu-section-head{ display:flex; align-items:center; gap:16px; margin-bottom:8px; }
+  .menu-icon{ width:40px; height:40px; color:var(--wine); flex-shrink:0; }
+  .menu-section-head h2{ font-size:1.55rem; color:var(--ink); }
+  .menu-sub{ display:block; font-family:var(--font-mono); font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:var(--clay); margin-top:3px; }
+  .menu-list{ margin-top:22px; border-top:1px solid rgba(28,22,19,.12); }
+
+  .menu-item{ display:flex; align-items:baseline; gap:8px; padding:16px 0; border-bottom:1px dashed rgba(28,22,19,.18); flex-wrap:wrap; }
+  .mi-name{ font-family:var(--font-display); font-size:1.05rem; color:var(--ink); font-weight:500; }
+  .mi-desc{ display:block; font-size:.85rem; color:var(--ink-soft); margin-top:3px; max-width:46ch; }
+  .mi-lead{ flex:1 1 24px; min-width:24px; border-bottom:2px dotted rgba(28,22,19,.28); margin:0 4px; transform:translateY(-5px); }
+  .mi-price{ font-family:var(--font-mono); font-size:.9rem; color:var(--wine); white-space:nowrap; flex-shrink:0; }
+  .mi-name-col{ display:flex; align-items:baseline; flex-wrap:wrap; min-width:0; }
+
+  .menu-footnote{
+    max-width:820px; margin:44px auto 90px; padding:22px 26px; background:var(--parchment-deep);
+    border-radius:2px; font-size:.85rem; color:var(--ink-soft); text-align:center;
+  }
+
+  /* ---------- gallery page ---------- */
+  .gallery-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:26px;
+    max-width:1180px; margin:44px auto 90px; padding:0 24px;
+  }
+  .scene-card{
+    padding:36px 24px; min-height:250px; border-radius:2px; text-align:center;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
+  }
+  .scene-card:nth-child(6n+1){ background:var(--wine); }
+  .scene-card:nth-child(6n+2){ background:var(--ink); }
+  .scene-card:nth-child(6n+3){ background:var(--clay); }
+  .scene-card:nth-child(6n+4){ background:var(--ink); }
+  .scene-card:nth-child(6n+5){ background:var(--wine); }
+  .scene-card:nth-child(6n+6){ background:var(--clay); }
+  .scene-card .sicon{ width:58px; height:58px; color:var(--gold-light); }
+  .scene-card h3{ color:var(--parchment); font-size:1.08rem; }
+  .scene-card p{ font-family:var(--font-mono); font-size:.68rem; letter-spacing:.05em; text-transform:uppercase; color:rgba(244,235,218,.72); }
+
+  /* ---------- visit page ---------- */
+  .visit-grid{ display:grid; grid-template-columns:1fr; gap:50px; max-width:1180px; margin:44px auto 0; padding:0 24px; }
+  @media (min-width:900px){ .visit-grid{ grid-template-columns:1fr 1fr; } }
+
+  .info-list{ list-style:none; display:flex; flex-direction:column; gap:24px; }
+  .info-list li{ display:flex; gap:16px; align-items:flex-start; }
+  .info-list .iicon{ width:26px; height:26px; color:var(--wine); flex-shrink:0; margin-top:3px; }
+  .info-list h3{ font-family:var(--font-mono); font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; color:var(--clay); margin-bottom:5px; }
+  .info-list p{ color:var(--ink); font-size:.96rem; }
+  .info-list a{ color:var(--wine); text-decoration-color:rgba(107,30,35,.35); }
+
+  .map-card{
+    background:var(--wine); border-radius:2px; padding:40px 30px; color:var(--parchment);
+    display:flex; flex-direction:column; align-items:center; text-align:center; gap:16px;
+  }
+  .map-card p{ opacity:.85; max-width:32ch; }
+
+  .reserve-band{ margin-top:88px; }
+
+  /* ---------- footer ---------- */
+  .site-footer{ background:var(--ink); color:rgba(244,235,218,.75); padding:64px 24px 28px; }
+  .footer-inner{ max-width:1180px; margin:0 auto; display:grid; gap:38px; grid-template-columns:1fr; }
+  @media (min-width:760px){ .footer-inner{ grid-template-columns:1.3fr 1fr 1fr; } }
+  .footer-brand{ display:flex; align-items:center; gap:14px; }
+  .footer-brand .brand-name-lg{ font-family:var(--font-display); font-size:1.3rem; color:var(--parchment); }
+  .footer-brand .tagline{ font-family:var(--font-mono); font-size:.68rem; letter-spacing:.1em; color:rgba(244,235,218,.55); text-transform:uppercase; margin-top:4px; }
+  .footer-col h4{ font-family:var(--font-mono); font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-light); margin-bottom:14px; }
+  .footer-col a, .footer-col p, .footer-col button{
+    display:block; color:rgba(244,235,218,.75); text-decoration:none; font-size:.92rem; margin-bottom:9px;
+    background:none; border:none; padding:0; text-align:left; font-family:var(--font-body);
+  }
+  .footer-col a:hover, .footer-col button:hover{ color:var(--gold-light); }
+  .footer-bottom{
+    max-width:1180px; margin:44px auto 0; padding-top:24px; border-top:1px solid rgba(244,235,218,.12);
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;
+    font-size:.72rem; color:rgba(244,235,218,.45); font-family:var(--font-mono); letter-spacing:.03em;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ reusable SVG symbols (hidden, referenced via <use>) ============ -->
+<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+
+    <!-- Crest emblem: used in nav, hero, footer -->
+    <symbol id="crest-emblem" viewBox="0 0 200 200">
+      <defs>
+        <path id="crestArc" d="M26,100 A74,74 0 1,1 174,100" fill="none"/>
+        <path id="crestTick" d="M0,-4 L3,0 L0,4 L-3,0 Z"/>
+      </defs>
+      <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="1"/>
+      <text class="crest-arc-text"><textPath href="#crestArc" startOffset="50%" text-anchor="middle">LA TAVERNA</textPath></text>
+      <text x="100" y="150" text-anchor="middle" class="crest-bottom-text">ABUJA</text>
+      <!-- goblet -->
+      <path d="M82,76 C82,100 92,110 100,110 C108,110 118,100 118,76 Z" fill="currentColor"/>
+      <rect x="97" y="110" width="6" height="18" fill="currentColor"/>
+      <path d="M85,130 L115,130 L111,136 L89,136 Z" fill="currentColor"/>
+      <!-- ring ticks -->
+      <use href="#crestTick" x="100" y="14" transform="rotate(0 100 100)" fill="currentColor"/>
+      <use href="#crestTick" x="100" y="14" transform="rotate(30 100 100)" fill="currentColor"/>
+      <use href="#crestTick" x="100" y="14" transform="rotate(60 100 100)" fill="currentColor"/>
+      <use href="#crestTick" x="100" y="14" transform="rotate(90 100 100)" fill="currentColor"/>
+      <use href="#crestTick" x="100" y="14" transform="rotate(120 100 100)" fill="currentColor"/>
+      <use href="#crestTick" x="100" y="14" transform="rotate(150 100 100)" fill="currentColor"/>
+      <use href="#crestTick" x="100" y="14" transform="rotate(180 100 100)" fill="currentColor"/>
+      <use href="#crestTick" x="100" y="14" transform="rotate(210 100 100)" fill="currentColor"/>
+      <use href="#crestTick" x="100" y="14" transform="rotate(240 100 100)" fill="currentColor"/>
+      <use href="#crestTick" x="100" y="14" transform="rotate(270 100 100)" fill="currentColor"/>
+      <use href="#crestTick" x="100" y="14" transform="rotate(300 100 100)" fill="currentColor"/>
+      <use href="#crestTick" x="100" y="14" transform="rotate(330 100 100)" fill="currentColor"/>
+    </symbol>
+
+    <!-- feature icons -->
+    <symbol id="icon-terrace" viewBox="0 0 48 48">
+      <circle cx="36" cy="10" r="4" fill="currentColor"/>
+      <rect x="6" y="24" width="8" height="16" fill="currentColor"/>
+      <rect x="17" y="16" width="8" height="24" fill="currentColor"/>
+      <rect x="28" y="22" width="8" height="18" fill="currentColor"/>
+      <rect x="4" y="40" width="40" height="3" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-flame" viewBox="0 0 48 48">
+      <path d="M24,4 C16,15 13,21 13,28 a11,11 0 0 0 22,0 c0,-4.5 -2.3,-7.6 -4.4,-9.8 c0.2,4.2 -2.6,6 -2.9,2 c-0.4,-6 -3,-9.6 -3.7,-16.2 Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-bottle" viewBox="0 0 48 48">
+      <path d="M20,4 h8 v6 l4,5 v25 a4,4 0 0 1 -4,4 h-8 a4,4 0 0 1 -4,-4 v-25 l4,-5 Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-key" viewBox="0 0 48 48">
+      <circle cx="16" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="3"/>
+      <rect x="22" y="14" width="20" height="4" fill="currentColor"/>
+      <rect x="34" y="18" width="4" height="6" fill="currentColor"/>
+      <rect x="40" y="18" width="4" height="9" fill="currentColor"/>
+    </symbol>
+
+    <!-- menu category icons -->
+    <symbol id="icon-plates" viewBox="0 0 48 48">
+      <circle cx="19" cy="26" r="15" fill="none" stroke="currentColor" stroke-width="2.4"/>
+      <circle cx="30" cy="18" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/>
+    </symbol>
+    <symbol id="icon-grill" viewBox="0 0 48 48">
+      <rect x="7" y="13" width="34" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/>
+      <line x1="7" y1="20" x2="41" y2="20" stroke="currentColor" stroke-width="2"/>
+      <line x1="7" y1="26" x2="41" y2="26" stroke="currentColor" stroke-width="2"/>
+      <line x1="7" y1="32" x2="41" y2="32" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="icon-slice" viewBox="0 0 48 48">
+      <path d="M24,6 L42,40 L6,40 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+      <circle cx="20" cy="28" r="1.8" fill="currentColor"/>
+      <circle cx="27" cy="24" r="1.8" fill="currentColor"/>
+      <circle cx="24" cy="33" r="1.8" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-taco" viewBox="0 0 48 48">
+      <path d="M6,26 a18,15 0 0 1 36,0 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+      <circle cx="19" cy="22" r="1.6" fill="currentColor"/>
+      <circle cx="29" cy="22" r="1.6" fill="currentColor"/>
+      <circle cx="24" cy="18" r="1.6" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-glass" viewBox="0 0 48 48">
+      <path d="M14,8 C14,20 20,26 24,26 C28,26 34,20 34,8 Z" fill="none" stroke="currentColor" stroke-width="2.4"/>
+      <line x1="24" y1="26" x2="24" y2="38" stroke="currentColor" stroke-width="2.4"/>
+      <line x1="16" y1="42" x2="32" y2="42" stroke="currentColor" stroke-width="2.4"/>
+    </symbol>
+    <symbol id="icon-tiles" viewBox="0 0 48 48">
+      <rect x="5" y="5" width="11" height="11" fill="currentColor"/>
+      <rect x="18.5" y="5" width="11" height="11" fill="currentColor" opacity=".55"/>
+      <rect x="32" y="5" width="11" height="11" fill="currentColor"/>
+      <rect x="5" y="18.5" width="11" height="11" fill="currentColor" opacity=".55"/>
+      <rect x="18.5" y="18.5" width="11" height="11" fill="currentColor"/>
+      <rect x="32" y="18.5" width="11" height="11" fill="currentColor" opacity=".55"/>
+      <rect x="5" y="32" width="11" height="11" fill="currentColor"/>
+      <rect x="18.5" y="32" width="11" height="11" fill="currentColor" opacity=".55"/>
+      <rect x="32" y="32" width="11" height="11" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-spiral" viewBox="0 0 48 48">
+      <path d="M24,24 m-15,0 a15,15 0 1,1 30,0 a10.5,10.5 0 1,1 -21,0 a6,6 0 1,1 12,0" fill="none" stroke="currentColor" stroke-width="2.4"/>
+    </symbol>
+
+    <!-- info icons -->
+    <symbol id="icon-pin" viewBox="0 0 48 48">
+      <path d="M24,4 C14,4 6,12 6,22 C6,36 24,44 24,44 C24,44 42,36 42,22 C42,12 34,4 24,4 Z" fill="currentColor"/>
+      <circle cx="24" cy="21" r="6.5" fill="var(--wine)"/>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="2.4"/>
+      <line x1="24" y1="24" x2="24" y2="13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="24" y1="24" x2="32" y2="28" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-phone" viewBox="0 0 48 48">
+      <path d="M11,7 h8 l4,9 -5,4 c2.5,5.5 6.5,9.5 12,12 l4,-5 9,4 v8 c0,2 -1.5,3.5 -3.5,3.5 C22,42.5 5.5,26 5.5,13 C5.5,11 7,7.5 9,7.5 Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-at" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="2.4"/>
+      <circle cx="24" cy="24" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/>
+      <path d="M31,24 v4 a4,4 0 0 0 8,0 v-4 a15,15 0 1 0 -6,12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+
+  </defs>
+</svg>
+
+<!-- ============ NAV ============ -->
+<header class="site-nav">
+  <div class="nav-inner">
+    <button class="brand" data-page="home" aria-label="La Taverna, go to home page">
+      <svg class="crest crest--nav" aria-hidden="true"><use href="#crest-emblem"></use></svg>
+      <span class="brand-text">
+        <span class="brand-name">La Taverna</span>
+        <span class="brand-sub">Abuja · CBD</span>
+      </span>
+    </button>
+
+    <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav-links" id="nav-links">
+      <button class="nav-link-btn" data-page="home">Home</button>
+      <button class="nav-link-btn" data-page="menu">Menu</button>
+      <button class="nav-link-btn" data-page="gallery">Gallery</button>
+      <button class="nav-link-btn" data-page="visit">Visit Us</button>
+      <button class="btn btn-outline-wine nav-reserve" data-page="visit">Reserve a Table</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HOME ============ -->
+  <section class="page" id="page-home">
+
+    <div class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">5th Floor · Statement Hotel · CBD, Abuja</span>
+          <h1>Vintage dining.<br><em>Rooftop views.</em></h1>
+          <p class="lede">Spanish and Chilean plates, a wood-fired kitchen, and a terrace above Abuja's Central Business District — where a long lunch has a habit of becoming a longer evening.</p>
+          <div class="hero-ctas">
+            <button class="btn btn-gold" data-page="menu">View the Menu</button>
+            <button class="btn btn-outline-light" data-page="visit">Reserve a Table</button>
+          </div>
+        </div>
+        <div>
+          <svg class="crest crest--hero" aria-hidden="true"><use href="#crest-emblem"></use></svg>
+        </div>
+      </div>
+    </div>
+    <div class="tile-band" role="presentation"></div>
+
+    <div class="story reveal">
+      <div class="story-inner">
+        <div>
+          <span class="section-eyebrow">The Room</span>
+          <h2>A Spanish tavern, five floors above the CBD</h2>
+          <p>La Taverna sits on the 5th floor of the Statement Hotel, where the noise of the Central Business District gives way to warm red walls, wooden Spanish doors and hand-painted tile. It's the kind of room built for a long lunch that quietly turns into dinner.</p>
+          <p>The kitchen runs on a wood-fired oven and a grill that doesn't rest — tapas to share, hearty mains, and steaks finished exactly to order, served under warm light with a skyline most restaurants in Abuja can't match.</p>
+        </div>
+        <div class="story-panel">
+          <svg class="crest" aria-hidden="true"><use href="#crest-emblem"></use></svg>
+          <p>Rustic doors. Red walls. A wood fire that never quite goes quiet.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="week reveal">
+      <div class="week-inner">
+        <span class="section-eyebrow">The Week</span>
+        <h2>Seven days, three rituals</h2>
+        <p class="week-intro">Open daily from noon, with three nights built around a theme — the rest kept for the full à la carte menu.</p>
+        <div class="week-grid">
+          <div class="day"><span class="dname">Mon</span><div class="dlabel">À la carte</div></div>
+          <div class="day is-special"><span class="dname">Tue</span><div class="dlabel">Taco Tuesday</div></div>
+          <div class="day is-special"><span class="dname">Wed</span><div class="dlabel">Pizza Wednesday</div></div>
+          <div class="day is-special"><span class="dname">Thu</span><div class="dlabel">Pasta Thursday</div></div>
+          <div class="day"><span class="dname">Fri</span><div class="dlabel">À la carte</div></div>
+          <div class="day"><span class="dname">Sat</span><div class="dlabel">À la carte</div></div>
+          <div class="day"><span class="dname">Sun</span><div class="dlabel">À la carte</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features reveal">
+      <div class="features-inner">
+        <span class="section-eyebrow section-eyebrow--light">Why La Taverna</span>
+        <h2>Built for a proper night out</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <svg class="ficon" aria-hidden="true"><use href="#icon-terrace"></use></svg>
+            <h3>Rooftop Terrace</h3>
+            <p>City views over the CBD, best caught as the sun goes down.</p>
+          </div>
+          <div class="feature-card">
+            <svg class="ficon" aria-hidden="true"><use href="#icon-flame"></use></svg>
+            <h3>Wood-Fired Kitchen</h3>
+            <p>Pizza, bread and grilled mains, cooked the traditional way.</p>
+          </div>
+          <div class="feature-card">
+            <svg class="ficon" aria-hidden="true"><use href="#icon-bottle"></use></svg>
+            <h3>The Cellar &amp; Bar</h3>
+            <p>Spanish, Chilean and international wines, and sangria by the pitcher.</p>
+          </div>
+          <div class="feature-card">
+            <svg class="ficon" aria-hidden="true"><use href="#icon-key"></use></svg>
+            <h3>Private Dining</h3>
+            <p>The room turns private for birthdays, proposals and business dinners — just ask.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="press reveal">
+      <div class="press-inner">
+        <span class="section-eyebrow">Word On The Street</span>
+        <h2>What Abuja is saying</h2>
+        <div class="press-grid">
+          <div class="press-card">
+            <p>Consistently one of the more reliable kitchens in town — orders arrive on time, and the seafood pasta rarely misses.</p>
+            <cite>Diner review, Tripadvisor</cite>
+          </div>
+          <div class="press-card">
+            <p>A rooftop worth the trip on its own, before the food has even arrived.</p>
+            <cite>Diner review, Tripadvisor</cite>
+          </div>
+          <div class="press-card">
+            <p>The tapas and the balance of flavours keep regulars coming back — the cocktails help too.</p>
+            <cite>Diner review, Tripadvisor</cite>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-band reveal">
+      <h2>Ready for the rooftop?</h2>
+      <p>Tables fill up fast on Taco Tuesday and Pasta Thursday — call ahead.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="tel:+2349085130280">Call 0908 513 0280</a>
+        <button class="btn btn-outline-light" data-page="visit">Reserve a Table</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ MENU ============ -->
+  <section class="page" id="page-menu" hidden>
+
+    <div class="page-header">
+      <span class="section-eyebrow section-eyebrow--center">El Menú</span>
+      <h1>A taste of Spain, served in Abuja</h1>
+      <p class="lede">Signature main-course pricing below reflects La Taverna's current à la carte menu. Tapas, pasta, pizza and bar pricing are confirmed in person — ask your server for today's list.</p>
+    </div>
+
+    <nav class="menu-jump" aria-label="Jump to menu section">
+      <a href="#m-tapas">Tapas</a>
+      <a href="#m-mains">Mains</a>
+      <a href="#m-pasta">Pasta &amp; Pizza</a>
+      <a href="#m-tacos">Tacos</a>
+      <a href="#m-bar">Bar &amp; Dessert</a>
+    </nav>
+
+    <div class="menu-section" id="m-tapas">
+      <div class="menu-section-head">
+        <svg class="menu-icon" aria-hidden="true"><use href="#icon-plates"></use></svg>
+        <div>
+          <h2>Tapas &amp; Starters</h2>
+          <span class="menu-sub">Para Compartir</span>
+        </div>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item">
+          <div class="mi-name-col"><span class="mi-name">Patatas Bravas</span></div>
+          <span class="mi-lead"></span>
+          <span class="mi-price">₦4,500</span>
+          <span class="mi-desc">Crisp fried potatoes, spiced tomato sauce</span>
+        </div>
+        <div class="menu-item">
+          <div class="mi-name-col"><span class="mi-name">Gambas al Ajillo</span></div>
+          <span class="mi-lead"></span>
+          <span class="mi-price">₦6,500</span>
+          <span class="mi-desc">Prawns sautéed in garlic and olive oil, crusty bread</span>
+        </div>
+        <div class="menu-item">
+          <div class="mi-name-col"><span class="mi-name">Chorizo al Vino</span></div>
+          <span class="mi-lead"></span>
+          <span class="mi-price">₦5,000</span>
+          <span class="mi-desc">Spanish sausage braised in red wine</span>
+        </div>
+        <div class="menu-item">
+          <div class="mi-name-col"><span class="mi-name">Sweet Potato Wedges</span></div>
+          <span class="mi-lead"></span>
+          <span class="mi-price">MP</span>
+          <span class="mi-desc">A lighter starter, served with dip</span>
+        </div>
+        <div class="menu-item">
+          <div class="mi-name-col"><span class="mi-name">Chef's Tapas Selection</span></div>
+          <span class="mi-lead"></span>
+          <span class="mi-price">MP</span>
+          <span class="mi-desc">Ask your server what's running today</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-section" id="m-mains">
+      <div class="menu-section-head">
+        <svg class="menu-icon" aria-hidden="true"><use href="#icon-grill"></use></svg>
+        <div>
+          <h2>Main Courses</h2>
+          <span class="menu-sub">A La Carte</span>
+        </div>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item">
+          <div class="mi-name-col"><span class="mi-name">Fileté a la Pimenta</span></div>
+          <span class="mi-lead"></span>
+          <span class="mi-price">₦32,000</span>
+          <span class="mi-desc">Brazilian-style steak in black pepper sauce, mashed potatoes</span>
+        </div>
+        <div class="menu-item">
+          <div class="mi-name-col"><span class="mi-name">Garrón de Cordero</span></div>
+          <span class="mi-lead"></span>
+          <span class="mi-price">₦35,000</span>
+          <span class="mi-desc">Braised lamb shank, mashed potatoes, oven-baked vegetables</span>
+        </div>
+        <div class="menu-item">
+          <div class="mi-name-col"><span class="mi-name">Grilled Lamb Chops</span></div>
+          <span class="mi-lead"></span>
+          <span class="mi-price">₦27,500</span>
+          <span class="mi-desc">Mashed potatoes and oven-baked vegetables</span>
+        </div>
+        <div class="menu-item">
+          <div class="mi-name-col"><span class="mi-name">Camarón Asado</span></div>
+          <span class="mi-lead"></span>
+          <span class="mi-price">₦27,500</span>
+          <span class="mi-desc">Grilled tiger prawns on potato salad, tartar sauce</span>
+        </div>
+        <div class="menu-item">
+          <div class="mi-name-col"><span class="mi-name">Salmón</span></div>
+          <span class="mi-lead"></span>
+          <span class="mi-price">₦28,000</span>
+          <span class="mi-desc">Pan-seared salmon, herbed mash, oven-baked vegetables, chilli salsa</span>
+        </div>
+        <div class="menu-item">
+          <div class="mi-name-col"><span class="mi-name">Costillas en Salsa de Vino</span></div>
+          <span class="mi-lead"></span>
+          <span class="mi-price">₦25,000</span>
+          <span class="mi-desc">Boneless short ribs, brown or BBQ sauce, rosemary-garlic potatoes</span>
+        </div>
+        <div class="menu-item">
+          <div class="mi-name-col"><span class="mi-name">Cerdo Asado</span></div>
+          <span class="mi-lead"></span>
+          <span class="mi-price">₦21,500</span>
+          <span class="mi-desc">Soft pork belly, lentil ragù, vegetables</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-section" id="m-pasta">
+      <div class="menu-section-head">
+        <svg class="menu-icon" aria-hidden="true"><use href="#icon-slice"></use></svg>
+        <div>
+          <h2>Pasta &amp; Pizza</h2>
+          <span class="menu-sub">Al Horno de Leña</span>
+        </div>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item">
+          <div class="mi-name-col"><span class="mi-name">Seafood Pasta</span></div>
+          <span class="mi-lead"></span>
+          <span class="mi-price">MP</span>
+          <span class="mi-desc">Calamari and shrimp in a light sauce</span>
+        </div>
+        <div class="menu-item">
+          <div class="mi-name-col"><span class="mi-name">Seafood Ragù Linguine</span></div>
+          <span class="mi-lead"></span>
+          <span class="mi-price">MP</span>
+        </div>
+        <div class="menu-item">
+          <div class="mi-name-col"><span class="mi-name">Chicken Arrabbiata</span></div>
+          <span class="mi-lead"></span>
+          <span class="mi-price">MP</span>
+        </div>
+        <div class="menu-item">
+          <div class="mi-name-col"><span class="mi-name">Pesto Gnocchi</span></div>
+          <span class="mi-lead"></span>
+          <span class="mi-price">MP</span>
+        </div>
+        <div class="menu-item">
+          <div class="mi-name-col"><span class="mi-name">Four-Cheese Pizza</span></div>
+          <span class="mi-lead"></span>
+          <span class="mi-price">MP</span>
+          <span class="mi-desc">Wood-fired, thin crust</span>
+        </div>
+        <div class="menu-item">
+          <div class="mi-name-col"><span class="mi-name">BBQ Chicken Pizza</span></div>
+          <span class="mi-lead"></span>
+          <span class="mi-price">MP</span>
+          <span class="mi-desc">Olives, chilli and pineapple, wood-fired</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-section" id="m-tacos">
+      <div class="menu-section-head">
+        <svg class="menu-icon" aria-hidden="true"><use href="#icon-taco"></use></svg>
+        <div>
+          <h2>Tacos</h2>
+          <span class="menu-sub">Taco Tuesday Favourites</span>
+        </div>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item">
+          <div class="mi-name-col"><span class="mi-name">Chicken Tacos</span></div>
+          <span class="mi-lead"></span>
+          <span class="mi-price">MP</span>
+        </div>
+        <div class="menu-item">
+          <div class="mi-name-col"><span class="mi-name">Beef Tacos</span></div>
+          <span class="mi-lead"></span>
+          <span class="mi-price">MP</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-section" id="m-bar">
+      <div class="menu-section-head">
+        <svg class="menu-icon" aria-hidden="true"><use href="#icon-glass"></use></svg>
+        <div>
+          <h2>Bar &amp; Dessert</h2>
+          <span class="menu-sub">La Barra</span>
+        </div>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item">
+          <div class="mi-name-col"><span class="mi-name">Sangria</span></div>
+          <span class="mi-lead"></span>
+          <span class="mi-price">MP</span>
+          <span class="mi-desc">By the glass or pitcher</span>
+        </div>
+        <div class="menu-item">
+          <div class="mi-name-col"><span class="mi-name">Spanish &amp; Chilean Wine List</span></div>
+          <span class="mi-lead"></span>
+          <span class="mi-price">MP</span>
+          <span class="mi-desc">By the glass or bottle</span>
+        </div>
+        <div class="menu-item">
+          <div class="mi-name-col"><span class="mi-name">Signature Cocktails</span></div>
+          <span class="mi-lead"></span>
+          <span class="mi-price">MP</span>
+          <span class="mi-desc">Ask your server for tonight's list</span>
+        </div>
+        <div class="menu-item">
+          <div class="mi-name-col"><span class="mi-name">Dessert of the Day</span></div>
+          <span class="mi-lead"></span>
+          <span class="mi-price">MP</span>
+          <span class="mi-desc">A rotating selection, changed daily</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="menu-footnote">Prices are in Nigerian Naira (₦) and reflect La Taverna's published main-course menu. Items marked <strong>MP</strong> (market price) are confirmed in-house. Menu subject to change and availability.</p>
+
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="page" id="page-gallery" hidden>
+
+    <div class="page-header">
+      <span class="section-eyebrow section-eyebrow--center">Inside La Taverna</span>
+      <h1>The room, in six scenes</h1>
+      <p class="lede">A feel for the space, ahead of your visit.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="scene-card">
+        <svg class="sicon" aria-hidden="true"><use href="#icon-terrace"></use></svg>
+        <h3>The Rooftop Terrace</h3>
+        <p>Where the CBD skyline meets sundown</p>
+      </div>
+      <div class="scene-card">
+        <svg class="sicon" aria-hidden="true"><use href="#icon-tiles"></use></svg>
+        <h3>The Tiled Dining Room</h3>
+        <p>Hand-painted tile, warm red walls, low light</p>
+      </div>
+      <div class="scene-card">
+        <svg class="sicon" aria-hidden="true"><use href="#icon-flame"></use></svg>
+        <h3>The Wood-Fired Oven</h3>
+        <p>Pizza, bread, and the smell that fills the room</p>
+      </div>
+      <div class="scene-card">
+        <svg class="sicon" aria-hidden="true"><use href="#icon-bottle"></use></svg>
+        <h3>The Bar &amp; Cellar</h3>
+        <p>Spanish and Chilean wine, sangria on tap</p>
+      </div>
+      <div class="scene-card">
+        <svg class="sicon" aria-hidden="true"><use href="#icon-taco"></use></svg>
+        <h3>Taco Tuesday</h3>
+        <p>The weekly ritual worth planning around</p>
+      </div>
+      <div class="scene-card">
+        <svg class="sicon" aria-hidden="true"><use href="#icon-spiral"></use></svg>
+        <h3>Pasta Thursday</h3>
+        <p>Fresh pasta, every Thursday without fail</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ VISIT ============ -->
+  <section class="page" id="page-visit" hidden>
+
+    <div class="page-header">
+      <span class="section-eyebrow section-eyebrow--center">Plan Your Visit</span>
+      <h1>Find us on the 5th floor</h1>
+      <p class="lede">Reservations by phone, WhatsApp, or an Instagram DM — no online booking needed.</p>
+    </div>
+
+    <div class="visit-grid">
+      <ul class="info-list">
+        <li>
+          <svg class="iicon" aria-hidden="true"><use href="#icon-pin"></use></svg>
+          <div>
+            <h3>Address</h3>
+            <p>5th Floor, Statement Hotel, First Avenue,<br>Central Business District, Abuja</p>
+          </div>
+        </li>
+        <li>
+          <svg class="iicon" aria-hidden="true"><use href="#icon-clock"></use></svg>
+          <div>
+            <h3>Hours</h3>
+            <p>Open daily, 12:00 PM – 11:00 PM</p>
+          </div>
+        </li>
+        <li>
+          <svg class="iicon" aria-hidden="true"><use href="#icon-phone"></use></svg>
+          <div>
+            <h3>Phone</h3>
+            <p><a href="tel:+2349085130280">0908 513 0280</a> · <a href="tel:+2349166015173">0916 601 5173</a></p>
+          </div>
+        </li>
+        <li>
+          <svg class="iicon" aria-hidden="true"><use href="#icon-at"></use></svg>
+          <div>
+            <h3>Online</h3>
+            <p><a href="https://www.instagram.com/la_taverna_abuja/" target="_blank" rel="noopener">@la_taverna_abuja</a> on Instagram &amp; Facebook — DMs open for reservations</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="map-card">
+        <svg style="width:52px;height:52px;color:var(--gold-light)" aria-hidden="true"><use href="#icon-pin"></use></svg>
+        <h3 style="color:var(--parchment)">Statement Hotel, CBD</h3>
+        <p>First Avenue, Central Business District, Abuja</p>
+        <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&query=Statement+Hotel+First+Avenue+Central+Business+District+Abuja" target="_blank" rel="noopener">Get Directions</a>
+      </div>
+    </div>
+
+    <div class="cta-band reserve-band reveal">
+      <h2>Reserve your table</h2>
+      <p>Tables go fast on Taco Tuesday and Pasta Thursday.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="tel:+2349085130280">Call Now</a>
+        <a class="btn btn-outline-light" href="https://wa.me/2349085130280?text=Hi%20La%20Taverna%2C%20I%27d%20like%20to%20reserve%20a%20table" target="_blank" rel="noopener">WhatsApp Us</a>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg class="crest crest--footer" aria-hidden="true"><use href="#crest-emblem"></use></svg>
+      <div>
+        <div class="brand-name-lg">La Taverna</div>
+        <div class="tagline">Vintage dining, rooftop views</div>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <p>5th Floor, Statement Hotel<br>First Avenue, CBD, Abuja</p>
+      <p>Open daily · 12:00 PM – 11:00 PM</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="tel:+2349085130280">0908 513 0280</a>
+      <a href="https://www.instagram.com/la_taverna_abuja/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/latavernaabuja/" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 La Taverna, Abuja. All rights reserved.</span>
+    <span>Menu &amp; hours subject to change.</span>
+  </div>
+</footer>
+
+<!-- Note for the developer: swap in the client's own studio credit line here before pitching, if desired. -->
+
+<script>
+(function(){
+  var pages = document.querySelectorAll('.page');
+  var pageControls = document.querySelectorAll('[data-page]');
+  var hamburger = document.querySelector('.hamburger');
+  var navLinks = document.getElementById('nav-links');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function showPage(name){
+    var target = document.getElementById('page-' + name);
+    if(!target) return;
+    pages.forEach(function(p){ p.hidden = (p !== target); });
+    pageControls.forEach(function(b){
+      if(b.tagName === 'BUTTON' && b.classList.contains('nav-link-btn')){
+        if(b.dataset.page === name){ b.setAttribute('aria-current','page'); }
+        else { b.removeAttribute('aria-current'); }
+      }
+    });
+    if(navLinks) navLinks.classList.remove('open');
+    if(hamburger) hamburger.setAttribute('aria-expanded','false');
+    window.scrollTo({ top:0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    history.replaceState(null, '', '#' + name);
+  }
+
+  pageControls.forEach(function(b){
+    b.addEventListener('click', function(){ showPage(b.dataset.page); });
+  });
+
+  if(hamburger){
+    hamburger.addEventListener('click', function(){
+      var isOpen = navLinks.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+    });
+  }
+
+  var initial = (location.hash || '#home').replace('#','');
+  if(!document.getElementById('page-' + initial)) initial = 'home';
+  showPage(initial);
+
+  if('IntersectionObserver' in window && !reduceMotion){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ entry.target.classList.add('in-view'); obs.unobserve(entry.target); }
+      });
+    }, { threshold:.15 });
+    document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in-view'); });
+  }
+})();
+</script>
+
+</body>
+</html>
